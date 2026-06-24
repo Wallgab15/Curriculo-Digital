@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Currículo de Wallace Gabriel" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Currículo</title>
+    <script>
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      if (window.location.hash) {
+        history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search,
+        );
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Cabeçalho principal do currículo -->
+    <header id="inicio">
+      <!-- Logo do site -->
+      <a href="#apresentacao">
+        <img
+          class="logo"
+          src="uploads/logotipo2.png"
+          alt="logo"
+          loading="lazy"
+        />
+      </a>
+
+      <!-- BOTÃO HAMBURGUER - NOVO -->
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <!-- Menu de navegação -->
+      <nav>
+        <a href="#sobre" onclick="closeMenu()">Sobre Mim</a>
+        <a href="#habilidades" onclick="closeMenu()">Habilidades</a>
+        <a href="#projetos" onclick="closeMenu()">Projetos</a>
+        <a href="#formacao" onclick="closeMenu()">Formação</a>
+        <a href="#experiencias" onclick="closeMenu()">Experiências</a>
+        <a href="#contato" onclick="closeMenu()">Contato</a>
+      </nav>
+    </header>
+
+    <!-- Principal conteúdo do currículo, dividido em seções navegáveis -->
+    <main>
+      <section id="apresentacao" class="secao1">
+        <div class="cabecalho">
+          <div class="informacoes">
+            <h1>Wallace Gabriel Martins da Silva</h1>
+            <h2>Técnico em Informática e Desenvolvedor Web</h2>
+
+            <!-- Resumo profissional e objetivo -->
+            <p>
+              Técnico em Informática e desenvolvedor web, com conhecimentos em
+              PHP, HTML, CSS, JavaScript e MySQL. Busco uma oportunidade na área
+              de Tecnologia da Informação, com foco em desenvolvimento web, para
+              aplicar meus conhecimentos, adquirir experiência prática e
+              contribuir para o desenvolvimento de soluções eficientes.
+            </p>
+
+            <!-- Links para redes sociais e portfólio -->
+            <div class="links">
+              <!-- Link para o GitHub -->
+              <a
+                href="https://github.com/Wallgab15"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  src="uploads/GitHub_Invertocat_Logo.svg"
+                  alt="github"
+                  width="20"
+                  loading="lazy"
+              /></a>
+
+              <!-- Link para o LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/wallace-gabriel-62a19633a"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  src="uploads/linkedin.png"
+                  alt="Linkedin"
+                  width="20"
+                  loading="lazy"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Conteúdo principal do currículo -->
+
+      <!-- Seção Sobre Mim com texto e foto pessoal -->
+      <section id="sobre" class="secao2">
+        <h2>Sobre Mim</h2>
+
+        <div class="container-sobre">
+          <div class="conteudo-sobre">
+            <p>
+              Meu nome é <strong>Wallace Gabriel</strong>, tenho 19 anos e
+              atualmente curso
+              <strong>Análise e Desenvolvimento de Sistemas</strong>. Trabalho
+              como Assistente Técnico de Informática na Itatiaia Atacadista e
+              possuo conhecimentos em
+              <strong>HTML, CSS, PHP, JavaScript e MySQL</strong>.
+              <br />
+              Busco uma oportunidade como Desenvolvedor Web para aplicar meus
+              conhecimentos, adquirir experiência e contribuir para o
+              desenvolvimento de soluções eficientes.
+            </p>
+
+            <!-- Minhas redes sociais -->
+            <button class="btn-sobre" onclick="abrirModal()">
+              Conheça mais um pouco sobre mim!
+            </button>
+            <div class="links">
+              <a
+                href="https://github.com/Wallgab15"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  src="uploads/GitHub_Invertocat_Logo.svg"
+                  alt="github"
+                  width="20"
+                  loading="lazy"
+              /></a>
+
+              <a
+                href="https://www.linkedin.com/in/wallace-gabriel-62a19633a"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  src="uploads/linkedin.png"
+                  alt="Linkedin"
+                  width="20"
+                  loading="lazy"
+              /></a>
+
+              <a
+                href="https://www.instagram.com/wallacemartins._"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  src="uploads/instagram.png"
+                  alt="Instagram"
+                  width="30"
+                  loading="lazy"
+              /></a>
+            </div>
+          </div>
+
+          <!-- Foto do candidato -->
+          <div class="foto">
+            <img
+              src="uploads/wallace.jpeg"
+              alt="Wallace Gabriel"
+              width="500"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção de habilidades com ícones e descrições -->
+      <section id="habilidades" class="secao3">
+        <h2>Habilidades</h2>
+        <div class="container-habilidade">
+          <article class="habilidade">
+            <img src="uploads/html.png" alt="html" width="50" loading="lazy" />
+            <span>HTML</span>
+          </article>
+
+          <article class="habilidade">
+            <img src="uploads/css.png" alt="CSS" width="70" loading="lazy" />
+            <span>CSS</span>
+          </article>
+
+          <article class="habilidade">
+            <img src="uploads/php.png" alt="php" width="50" loading="lazy" />
+            <span>PHP</span>
+            <!-- Detalhes adicionais sobre PHP-->
+            <!-- <div class="descricao-php">CRUD - PDO - MySQL</div>  -->
+          </article>
+
+          <article class="habilidade">
+            <img
+              src="uploads/javascript.png"
+              alt="javascript"
+              width="50"
+              loading="lazy"
+            />
+            <span>JavaScript</span>
+          </article>
+
+          <article class="habilidade">
+            <img
+              src="uploads/mysql.png"
+              alt="MySQL"
+              width="70"
+              loading="lazy"
+            />
+            <span>MySQL</span>
+          </article>
+
+          <article class="habilidade">
+            <img
+              src="uploads/GitHub_Invertocat_Logo.svg"
+              alt="GitHub"
+              width="50"
+              loading="lazy"
+            />
+            <span>GitHub</span>
+          </article>
+
+          <article class="habilidade">
+            <img
+              src="uploads/office.png"
+              alt="Office"
+              width="50"
+              loading="lazy"
+            />
+            <span>Office</span>
+          </article>
+
+          <article class="habilidade">
+            <img
+              src="uploads/manutenção.png"
+              alt="Manutenção"
+              width="70"
+              loading="lazy"
+            />
+            <span>Manutenção</span>
+          </article>
+
+          <article class="habilidade">
+            <img
+              src="uploads/redes.png"
+              alt="redes"
+              width="70"
+              loading="lazy"
+            />
+            <span>Redes</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Seção de projetos com breve descrição e status -->
+      <section id="projetos" class="secao4">
+        <h2>Projetos</h2>
+        <!-- Projeto 1 -->
+        <div class="projeto-card">
+          <div class="projeto-info">
+            <h3>Bolos caseiros</h3>
+            <p>
+              Web site desenvolvido para o marketing de uma empresa de bolos
+              caseiros. Usei <strong>HTML</strong>, <strong>CSS</strong> e
+              <strong>JavaScript</strong> para criar uma página responsiva com
+              cadastro de pedidos e visual moderno.
+            </p>
+            <div class="botoes-projetos">
+              <a href="#" target="_blank">GitHub</a>
+              <a href="#" target="_blank">Ver Projeto</a>
+            </div>
+          </div>
+
+          <div class="projeto-video">
+            <video src="uploads/boloscaseiros.mp4" controls></video>
+          </div>
+        </div>
+        <!-- Projeto 2 -->
+        <div class="projeto-card">
+          <div class="projeto-info">
+            <h3>AgroPet</h3>
+            <p>
+              Web sistema desenvolvido para o marketing e controle de estoque e
+              vendas. Usei <strong>HTML</strong>, <strong>CSS</strong>,
+              <strong>JavaScript</strong>, <strong>PHP</strong> e
+              <strong>MySQL</strong> para criar uma página responsiva com
+              cadastro de pedidos e visual moderno.
+            </p>
+            <div class="botoes-projetos">
+              <a href="#" target="_blank">GitHub</a>
+              <a href="#" target="_blank">Ver Projeto</a>
+            </div>
+          </div>
+
+          <div class="projeto-video">
+            <video src="uploads/agropet.mp4" controls></video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção de formação acadêmica -->
+      <section id="formacao" class="secao5">
+        <h2>Formação</h2>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-marker"></span>
+            <div class="timeline-content">
+              <div class="descricao-formacao">
+                <h3>Análise e Desenvolvimento de Sistemas</h3>
+                <p>UniCesumar</p>
+                <span>2025 – Atual</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-marker"></span>
+            <div class="timeline-content">
+              <div class="descricao-formacao">
+                <h3>Curso Técnico em Informática</h3>
+                <p>Escola Técnica de Ceilândia</p>
+                <span>Concluído</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Seção de experiências profissionais -->
+      <section id="experiencias" class="secao6">
+        <h2>Experiência Profissional</h2>
+
+        <!-- Conteúdo de experiência ainda pode ser adicionado aqui -->
+        <article class="experiencia">
+          <div class="info-exp">
+            <h3>Assistente Técnico em Informática</h3>
+            <ul>
+              <li>Atendimento aos funcionários</li>
+              <li>Suporte técnico</li>
+              <li>Manutenção de equipamentos</li>
+              <li>Auxílio na instalação e configuração de software</li>
+              <li>Auxílio no uso do sistema da empresa</li>
+              <li>Atendimento e resolução de chamados.</li>
+            </ul>
+          </div>
+          <div class="logo-emp">
+            <img
+              src="./uploads/itatiaia atacadista.webp"
+              alt="itatiaia atacadista"
+              width="200"
+              loading="lazy"
+            />
+          </div>
+        </article>
+      </section>
+
+      <section id="contato" class="secao7">
+        <h2>Contato</h2>
+
+        <div class="contato-card">
+          <div class="contato-text">
+            <p>
+              Vamos trabalhar juntos? Tenho interesse em oportunidades na área
+              de Desenvolvimento Web. Se você procura um profissional
+              comprometido com soluções modernas, clean e funcionais, estou
+              disponível para conversar.
+            </p>
+            <div class="contato-actions">
+              <a
+                href="uploads/Currículo.pdf"
+                target="_blank"
+                class="btn-contato"
+                >Ver Currículo</a
+              >
+              <a
+                href="uploads/Currículo.pdf"
+                download
+                class="btn-contato secondary"
+                >Baixar Currículo</a
+              >
+            </div>
+          </div>
+
+          <div class="contato-info">
+            <ul class="contato-list">
+              <li>
+                <img src="uploads/e-mail.png" alt="E-mail" loading="lazy" />
+                <span>wallgab15@gmail.com</span>
+              </li>
+              <li>
+                <img src="uploads/zap.png" alt="WhatsApp" loading="lazy" />
+                <span
+                  ><a
+                    href="https://wa.me/5561981951547"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >+55 61 98195-1547</a
+                  ></span
+                >
+              </li>
+              <li>
+                <img src="uploads/linkedin.png" alt="LinkedIn" loading="lazy" />
+                <span
+                  ><a
+                    href="https://www.linkedin.com/in/wallace-gabriel-62a19633a"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >LinkedIn</a
+                  ></span
+                >
+              </li>
+              <li>
+                <img
+                  src="uploads/GitHub_Invertocat_Logo.svg"
+                  alt="GitHub"
+                  loading="lazy"
+                />
+                <span
+                  ><a
+                    href="https://github.com/Wallgab15"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >GitHub</a
+                  ></span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé do currículo com links e tecnologias usadas -->
+    <footer>
+      <div class="footer-card">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <p>Wallace Gabriel</p>
+            <p>Desenvolvedor Web</p>
+          </div>
+
+          <div class="footer-techs">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+
+          <div class="footer-links">
+            <a
+              href="https://github.com/Wallgab15"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+            <a
+              href="https://www.linkedin.com/in/wallace-gabriel-62a19633a"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Sobre Mim -->
+    <div id="modalSobre" class="modal">
+      <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModal()">&times;</span>
+        <h2>Uma pequena parte da minha história</h2>
+
+        <p>
+          Sou Wallace Gabriel, casado, tenho 19 anos e moro em Samambaia Norte,
+          DF. Sou um jovem evangélico e atualmente atuo como diácono em minha
+          igreja.
+        </p>
+        <p>
+          Tenho o desejo de ingressar no mundo da programação e já comecei a dar
+          meus primeiros passos nessa área. Atualmente, estou cursando Análise e
+          Desenvolvimento de Sistemas na UniCesumar. Porém, minha paixão por
+          tecnologia não começou na faculdade.
+        </p>
+        <p>
+          Tudo começou quando eu ainda era mais jovem e trabalhei com um tio que
+          possui uma empresa provedora de internet para pequenos povoados no
+          interior do Maranhão. A forma como ele ajudava as pessoas que não
+          tinham acesso ao mundo das redes, da internet e das soluções
+          tecnológicas me encantou profundamente.
+        </p>
+
+        <p>
+          Ao retornar para Brasília, decidi fazer o curso Técnico em Informática
+          na Escola Técnica de Ceilândia. Foi lá que minha paixão pela área
+          cresceu ainda mais e tive a certeza de que queria construir uma
+          carreira em tecnologia.
+        </p>
+
+        <p>
+          Hoje, meu objetivo é utilizar meus conhecimentos para ajudar pessoas e
+          empresas a alcançarem novos horizontes por meio da tecnologia,
+          desenvolvendo soluções que possam gerar valor, inovação e
+          transformação.
+        </p>
+      </div>
+    </div>
+
+    <!-- Script para abrir e fechar o modal de apresentação pessoal -->
+    <script>
+      // Função para abrir o modal
+      function abrirModal() {
+        document.getElementById("modalSobre").style.display = "flex";
+      }
+
+      // Função responsável por fechar o modal
+      function fecharModal() {
+        document.getElementById("modalSobre").style.display = "none";
+      }
+
+      // Fecha o modal ao clicar fora do conteúdo
+      window.onclick = function (event) {
+        const modal = document.getElementById("modalSobre");
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      // ================================================================
+      // MENU HAMBURGUER - FUNÇÕES
+      // ================================================================
+
+      /* Função para abrir/fechar o menu hamburguer */
+      function toggleMenu() {
+        const menu = document.querySelector("header nav");
+        const toggle = document.querySelector(".menu-toggle");
+
+        menu.classList.toggle("active");
+        toggle.classList.toggle("active");
+      }
+
+      /* Função para fechar o menu */
+      function closeMenu() {
+        const menu = document.querySelector("header nav");
+        const toggle = document.querySelector(".menu-toggle");
+
+        if (menu.classList.contains("active")) {
+          menu.classList.remove("active");
+          toggle.classList.remove("active");
+        }
+      }
+    </script>
+  </body>
+</html>

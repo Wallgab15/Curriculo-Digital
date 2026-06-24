@@ -1,0 +1,1466 @@
+/* ================================================================
+   RESET GLOBAL - Remove estilos padrão do navegador
+   ================================================================ */
+
+* {
+  padding: 0; /* remove o padding padrão */
+  margin: 0; /* remove a margem padrão */
+  box-sizing: border-box; /* inclui borda e padding no tamanho total */
+}
+
+/* ================================================================
+   CONFIGURAÇÕES GLOBAIS DO DOCUMENTO
+   ================================================================ */
+
+html {
+  scroll-behavior: smooth; /* rolagem suave para links de âncora */
+  scroll-padding-top: 96px; /* cria espaço no topo para o header fixo */
+}
+
+/* Ajusta a posição das âncoras para não ficar sob o header */
+section {
+  scroll-margin-top: 96px; /* distância superior ao pular para seções */
+}
+
+/* linha separadora entre seções, exceto na primeira */
+section:not(:first-child) {
+  border-top: 1px solid rgba(255,255,255,0.08); /* separador sutil */
+}
+
+/* estilo padrão dos títulos das seções */
+section > h2 {
+  position: relative; /* prepara pseudo-elementos decorativos */
+  margin-bottom: 34px; /* espaço abaixo do título */
+  color: #f7f7f7; /* cor clara para contraste */
+}
+
+/* traço azul abaixo do título de cada seção */
+section > h2::after {
+  content: ""; /* cria o pseudo-elemento */
+  position: absolute; /* posicionamento absoluto em relação ao título */
+  left: 50%; /* centraliza horizontalmente */
+  bottom: -10px; /* posiciona abaixo do título */
+  transform: translateX(-50%); /* centraliza com precisão */
+  width: 80px; /* largura da linha decorativa */
+  height: 2px; /* altura da linha */
+  background: rgba(45,180,255,0.9); /* cor azul translúcida */
+  border-radius: 2px; /* bordas suavizadas */
+}
+
+/* ================================================================
+   ESTILO BASE DO CORPO DA PÁGINA
+   ================================================================ */
+
+body {
+  background-color: #030013; /* fundo escuro */
+  color: rgba(255, 255, 255, 0.92); /* texto claro */
+  font-family: "Poppins", sans-serif; /* fonte principal */
+  padding-top: 110px; /* evita que o conteúdo fique sob o header */
+  overflow-x: hidden; /* IMPEDE ROLAGEM HORIZONTAL EM TELAS PEQUENAS */
+}
+
+/* ================================================================
+   HEADER - CABEÇALHO FIXO FLUTUANTE
+   ================================================================ */
+
+/* Cabeçalho fixo flutuante com fundo translúcido e borda arredondada */
+header {
+  position: fixed; /* mantém o header visível ao rolar a página */
+  top: 15px; /* distância do topo da janela */
+  left: 50%; /* inicia o posicionamento no centro horizontal */
+  transform: translateX(-50%); /* ajusta o centro efetivo */
+  width: 90%; /* ocupa 90% da largura da viewport */
+  max-width: 1200px; /* limita a largura máxima */
+  height: 60px; /* altura fixa do header */
+  display: flex; /* usa flexbox para layout interno */
+  justify-content: space-between; /* separa logo e nav */
+  align-items: center; /* alinha verticalmente o conteúdo */
+  padding: 0 25px; /* espaçamento interno lateral */
+  border: 1px solid rgba(255,255,255,.1); /* borda discreta */
+  border-radius: 50px; /* cantos arredondados */
+  background: rgba(255,255,255,.03); /* fundo translúcido */
+  backdrop-filter: blur(15px); /* desfoque do conteúdo atrás */
+  z-index: 1000; /* posiciona acima do conteúdo */
+  transition: all 0.3s ease; /* transição suave para mudanças */
+}
+
+/* Estado hover apenas deixa o header mais destacado */
+header:hover {
+  border: 1px solid rgba(255,255,255,.2); /* borda mais visível ao passar o mouse */
+}
+
+/* ================================================================
+   LOGO
+   ================================================================ */
+
+/* Logo no header, com leve animação ao passar o mouse */
+.logo {
+  width: 50px; /* define largura fixa para o logo */
+  display: block; /* remove comportamento inline padrão */
+  transition: transform 0.3s ease; /* animação suave no hover */
+}
+
+.logo:hover {
+  transform: scale(1.05); /* aumenta a logo levemente */
+}
+
+/* ================================================================
+   MENU HAMBURGUER - NOVO (VISÍVEL APENAS EM MOBILE)
+   ================================================================ */
+
+/* Botão do menu hamburguer - oculto em desktop, aparece em telas menores */
+.menu-toggle {
+  display: none; /* Escondido por padrão no desktop */
+  flex-direction: column; /* Empilha as três linhas verticalmente */
+  gap: 6px; /* Espaço entre as linhas */
+  cursor: pointer; /* Cursor de mão ao passar por cima */
+  z-index: 1001; /* Fica acima do menu para ser clicável */
+  padding: 5px; /* Área de clique maior */
+}
+
+/* Cada linha do menu hamburguer */
+.menu-toggle span {
+  display: block; /* Cada linha é um bloco */
+  width: 28px; /* Largura de cada linha */
+  height: 3px; /* Espessura de cada linha */
+  background: #fff; /* Cor branca */
+  border-radius: 3px; /* Bordas arredondadas */
+  transition: all 0.3s ease; /* Transição suave para virar X */
+}
+
+/* ================================================================
+   ANIMAÇÃO DO MENU HAMBURGUER (TRANSFORMA EM "X")
+   ================================================================ */
+
+/* Quando o menu está ativo, a primeira linha gira 45° */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px); /* Gira e reposiciona */
+}
+
+/* Quando ativo, a linha do meio desaparece */
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0; /* Fica invisível */
+}
+
+/* Quando ativo, a terceira linha gira -45° */
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px); /* Gira no sentido oposto */
+}
+
+/* ================================================================
+   NAVEGAÇÃO DO HEADER (MODIFICADO PARA MOBILE)
+   ================================================================ */
+
+/* Menu de navegação do header */
+header nav {
+  display: flex; /* exibe itens em linha */
+  align-items: center; /* alinha verticalmente os links */
+  gap: 10px; /* espaça links entre si */
+}
+
+/* Links internos do menu do header */
+header nav a {
+  text-decoration: none; /* remove sublinhado */
+  color: rgba(255,255,255,.9); /* define cor de texto clara */
+  font-size: 0.95rem; /* tamanho de fonte legível */
+  font-weight: 500; /* peso médio do texto */
+  padding: 8px 16px; /* espaçamento interno do link */
+  border-radius: 20px; /* cantos arredondados no link */
+  transition: all 0.3s ease; /* suaviza hover e outras mudanças */
+}
+
+/* Hover do link do header */
+header nav a:hover {
+  color: #2be0ff; /* muda a cor do texto no hover */
+  background: rgba(255,255,255,.05); /* fundo leve no hover */
+}
+
+/* ================================================================
+   SEÇÃO 1 - APRESENTAÇÃO
+   ================================================================ */
+
+.secao1 {
+  width: 100%; /* ocupa toda a largura disponível */
+  display: flex; /* usa flexbox para layout vertical */
+  flex-direction: column; /* empilha elementos verticalmente */
+  min-height: calc(100vh - 140px); /* altura mínima ajustada ao viewport */
+}
+
+#apresentacao {
+  padding: 5rem 4% 3rem; /* espaçamento interno superior e lateral */
+  display: flex; /* usa flexbox para centralizar o conteúdo */
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  gap: 20px; /* espaçamento entre elementos internos */
+}
+
+.cabecalho {
+  width: 100%; /* ocupa largura total do contêiner */
+  max-width: 920px; /* largura máxima para legibilidade */
+  display: flex; /* usa flexbox para o conteúdo interno */
+  flex-direction: column; /* empilha texto e botões */
+  align-items: center; /* centraliza itens horizontalmente */
+  justify-content: center; /* centraliza itens verticalmente */
+  gap: 22px; /* espaçamento interno entre filhos */
+}
+
+.informacoes h1 {
+  font-size: 3rem; /* tamanho grande para o nome */
+  margin-bottom: 10px; /* espaço abaixo do título */
+}
+
+.informacoes h2 {
+  color: #0077b5; /* cor azul para o subtítulo */
+  font-weight: 500; /* peso médio do texto */
+  margin-bottom: 20px; /* espaço abaixo do subtítulo */
+}
+
+.informacoes p {
+  max-width: 700px; /* limita a largura do parágrafo */
+  line-height: 1.8; /* melhora a legibilidade do texto */
+  text-align: justify; /* justifica o texto */
+}
+
+.links {
+  display: flex; /* usa flexbox para ícones em linha */
+  gap: 20px; /* espaça cada link */
+  margin-top: 20px; /* espaço acima da lista de links */
+}
+
+.links a {
+  width: 45px; /* largura fixa para cada ícone */
+  height: 45px; /* altura fixa para cada ícone */
+  border-radius: 50%; /* transforma em círculo */
+  background-color: #f1f1f1; /* fundo claro */
+  display: flex; /* centraliza conteúdo interno */
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  text-decoration: none; /* remove sublinhado */
+  transition: 0.3s; /* suaviza hover */
+}
+
+.links a:hover {
+  transform: translateY(-5px); /* eleva o ícone no hover */
+}
+
+/* ================================================================
+   SEÇÃO 2 - SOBRE MIM
+   ================================================================ */
+
+.secao2 {
+  padding: 70px 10%; /* espaçamento interno amplo */
+  height: auto; /* altura ajusta ao conteúdo */
+}
+
+/* Título da seção Sobre Mim */
+.secao2 h2 {
+  text-align: center; /* centraliza o título */
+  font-size: 3.8rem; /* tamanho grande do título */
+  margin-bottom: 45px; /* espaço abaixo */
+  text-transform: uppercase; /* converte para maiúsculas */
+  letter-spacing: 4px; /* espaçamento entre letras */
+  position: relative; /* prepara pseudo-elementos */
+}
+
+/* Container que posiciona o texto e a imagem lado a lado */
+.container-sobre {
+  display: flex; /* usa flexbox para alinhamento horizontal */
+  gap: 80px; /* espaço entre o texto e a imagem */
+  align-items: center; /* alinha verticalmente ao centro */
+  justify-content: space-between; /* distribui espaço entre as colunas */
+}
+
+.container-sobre p {
+  font-size: 1.2rem; /* define tamanho de texto legível */
+  line-height: 2; /* altura de linha confortável */
+  text-align: justify; /* justifica o texto */
+}
+
+strong {
+  color: #0d6efd; /* destaque azul para palavras fortes */
+  font-weight: 500; /* peso médio no texto forte */
+}
+
+.conteudo-sobre {
+  flex: 1; /* ocupa o espaço restante */
+  flex-direction: column; /* empilha elementos verticalmente */
+}
+
+.foto {
+  flex: 1; /* ocupa o espaço restante */
+  display: flex; /* usa flexbox para centralizar a imagem */
+  justify-content: center; /* centraliza horizontalmente */
+}
+
+.foto img {
+  width: 350px; /* largura fixa inicial */
+  max-width: 100%; /* adapta em telas menores */
+  border: 5px solid #fff; /* borda branca ao redor */
+  border-radius: 20px; /* cantos arredondados */
+  filter: grayscale(100%); /* torna a imagem em preto e branco */
+  transition: all 0.5s ease; /* animação suave no hover */
+  box-shadow: 0 10px 25px rgba(0,0,0,.2); /* sombra suave */
+}
+
+.foto img:hover {
+  filter: grayscale(0%); /* remove o preto e branco */
+  transform: scale(1.03); /* leve zoom no hover */
+  box-shadow: 0 15px 35px rgba(0,0,0,.3); /* sombra maior no hover */
+}
+
+/* ================================================================
+   SEÇÃO 3 - HABILIDADES
+   ================================================================ */
+
+.secao3 {
+  padding: 70px 10%; /* espaçamento interno da seção */
+  height: auto; /* altura ajustada ao conteúdo */
+}
+
+.secao3 h2 {
+  text-align: center; /* centraliza o título */
+  font-size: 3.8rem; /* tamanho grande do título */
+  margin-bottom: 45px; /* espaço abaixo do título */
+  text-transform: uppercase; /* letras maiúsculas */
+  letter-spacing: 4px; /* espaçamento entre letras */
+  position: relative; /* prepara pseudo-elementos */
+}
+
+.container-habilidade {
+  gap: 20px; /* espaço entre os cards */
+  display: grid; /* usa grid para layout responsivo */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* colunas flexíveis */
+}
+
+.habilidade {
+  margin-top: 40px; /* espaço acima do card */
+  width: 100%; /* largura fixa do card */
+  display: flex; /* usa flexbox para centralizar conteúdo */
+  flex-direction: column; /* empilha texto e ícone */
+  justify-content: center; /* centraliza verticalmente */
+  align-items: center; /* centraliza horizontalmente */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* borda translúcida */
+  border-radius: 15px; /* cantos arredondados */
+  cursor: pointer; /* indica que é interativo */
+  transition: all 0.4s ease; /* suaviza animações */
+  opacity: 0.7; /* reduz opacidade inicial */
+  max-width: 150px;
+  aspect-ratio: 1;
+}
+
+.habilidade:hover {
+  transform: scale(1.15); /* aumenta o card no hover */
+  opacity: 1; /* deixa totalmente visível */
+  z-index: 2; /* traz o card para frente */
+  border: 1px solid #0d6efd; /* borda azul no hover */
+  box-shadow: 0 0 30px rgba(13,110,253,0.4); /* sombra azul iluminada */
+}
+
+.secao3:has(.habilidade:hover) .habilidade:not(:hover) {
+  filter: blur(5px); /* desfoca habilidades não selecionadas */
+  opacity: 0.3; /* reduz visibilidade */
+  transform: scale(0.95); /* encolhe levemente */
+}
+
+.habilidade img {
+  transition: all .4s ease; /* suaviza transformações da imagem */
+}
+
+.habilidade:hover img {
+  transform: rotate(10deg) scale(1.2); /* rotaciona e aumenta o ícone */
+}
+
+.habilidade span {
+  margin-top: 15px; /* espaço acima do texto */
+  font-size: 1rem; /* tamanho do texto */
+  font-weight: 600; /* texto em negrito */
+  letter-spacing: 1px; /* espaçamento entre letras */
+  color: #fff; /* texto branco */
+  transition: all .3s ease; /* suaviza alterações de estilo */
+}
+
+/* ================================================================
+   SEÇÃO 4 - PROJETOS
+   ================================================================ */
+
+.secao4 {
+  padding: 70px 10%; /* espaçamento interno da seção */
+  text-align: center; /* centraliza o conteúdo do título */
+}
+
+/* Título principal da seção Projetos */
+.secao4 h2 {
+  font-size: 4rem; /* tamanho grande do título */
+  margin: 0 auto 35px; /* centraliza e adiciona espaço abaixo */
+  max-width: 1000px; /* largura máxima do título */
+  position: relative; /* usado para pseudo-elementos se necessário */
+  text-transform: uppercase; /* letras maiúsculas */
+  letter-spacing: 5px; /* espaçamento entre caracteres */
+}
+
+/* Container de cada projeto em grade */
+.projeto-card {
+  display: grid; /* usa grade para dividir texto e mídia */
+  grid-template-columns: minmax(320px, 1fr) minmax(320px, 1.2fr); /* colunas responsivas */
+  gap: 32px; /* espaço entre colunas */
+  max-width: 1200px; /* largura máxima do projeto */
+  margin: 0 auto 45px; /* centraliza e adiciona espaço inferior */
+  padding: 0; /* sem espaçamento interno */
+  background: transparent; /* fundo transparente */
+  border: none; /* sem bordas visíveis */
+  border-radius: 0; /* sem cantos arredondados */
+  box-shadow: none; /* sem sombra */
+  text-align: left; /* texto alinhado à esquerda */
+}
+
+.projeto-card:last-child {
+  margin-bottom: 0; /* remove espaço extra após o último projeto */
+}
+
+/* Bloco de texto do projeto */
+.projeto-info {
+  display: flex; /* usa flexbox para estrutura vertical */
+  flex-direction: column; /* empilha elementos */
+  justify-content: center; /* centraliza verticalmente */
+}
+
+.projeto-info h3 {
+  font-size: 2rem; /* tamanho do título do projeto */
+  margin-bottom: 16px; /* espaço abaixo do título */
+}
+
+.projeto-info p {
+  font-size: 1.05rem; /* tamanho do parágrafo */
+  line-height: 1.75; /* altura de linha confortável */
+  margin-bottom: 22px; /* espaço abaixo do texto */
+  color: rgba(255,255,255,0.85); /* texto suave, mas legível */
+}
+
+/* Container dos botões de ação do projeto */
+.botoes-projetos {
+  display: flex; /* alinha botões em linha */
+  flex-wrap: wrap; /* permite quebra em telas menores */
+  gap: 15px; /* espaço entre botões */
+}
+.botoes-projetos a {
+  display: inline-block; /* mantém o botão como elemento em linha */
+  padding: 14px 26px; /* espaçamento interno */
+  border-radius: 12px; /* cantos arredondados */
+  background: linear-gradient(135deg, #0d6efd, #0056c7); /* gradiente azul */
+  color: #fff; /* texto branco */
+  text-decoration: none; /* remove sublinhado */
+  font-weight: 600; /* peso do texto */
+  transition: transform 0.3s ease, background 0.3s ease; /* animação suave */
+}
+.botoes-projetos a:hover {
+  transform: translateY(-3px); /* eleva o botão no hover */
+  background: linear-gradient(135deg, #0056c7, #0d6efd); /* inverter gradiente no hover */
+}
+/* Container do vídeo do projeto */
+.projeto-video {
+  display: flex; /* usa flexbox para centralizar */
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+}
+.projeto-video video {
+  width: 100%; /* ocupa toda a largura disponível */
+  max-width: 680px; /* limite máximo de largura */
+  border-radius: 20px; /* cantos arredondados */
+  box-shadow: 0 18px 45px rgba(0,0,0,0.24); /* sombra ao redor do vídeo */
+}
+
+/* ================================================================
+   SEÇÃO 5 - FORMAÇÃO
+   ================================================================ */
+
+.secao5 {
+  padding: 60px 10%; /* espaçamento interno da seção */
+}
+/* Título principal da seção Formação */
+.secao5 h2 {
+  text-align: center; /* centraliza o título */
+  font-size: 3.6rem; /* tamanho do título */
+  margin-bottom: 30px; /* espaço abaixo do título */
+  margin-top: 30px; /* espaço acima do título */
+  position: relative; /* usa posição relativa para pseudo-elementos */
+  text-transform: uppercase; /* texto em maiúsculas */
+  letter-spacing: 4px; /* distância entre letras */
+}
+/* Estrutura principal da timeline */
+.timeline {
+  position: relative; /* para o pseudo-elemento vertical */
+  max-width: 900px; /* largura máxima da timeline */
+  margin: 0 auto; /* centraliza a timeline */
+  display: grid; /* usa grade para empilhar itens */
+  gap: 20px; /* espaço entre itens da timeline */
+}
+/* Linha vertical que conecta os eventos da timeline */
+.timeline::before {
+  content: ""; /* pseudo-elemento decorativo */
+  position: absolute; /* posiciona relativa à timeline */
+  left: 30px; /* distância da esquerda */
+  top: 0; /* começa no topo */
+  bottom: 0; /* estende até o fim */
+  width: 2px; /* espessura da linha */
+  background: rgba(255,255,255,0.08); /* linha suave */
+}
+.timeline-item {
+  position: relative; /* posiciona o marcador do evento */
+  width: 100%; /* ocupa toda largura disponível */
+  padding: 20px 0 20px 64px; /* espaço interno com recuo à esquerda */
+  background: transparent; /* sem fundo colorido */
+  border-radius: 0; /* sem bordas arredondadas */
+  border: none; /* sem borda adicional */
+}
+.timeline-item:last-child {
+  margin-bottom: 0; /* remove margem inferior no último item */
+}
+/* Indicador redondo para cada evento */
+.timeline-marker {
+  position: absolute; /* posicionado sobre a linha */
+  left: 24px; /* distância da esquerda */
+  top: 24px; /* distância do topo */
+  width: 14px; /* diâmetro do marcador */
+  height: 14px; /* diâmetro do marcador */
+  border-radius: 50%; /* forma circular */
+  background: #0d6efd; /* cor azul do marcador */
+  box-shadow: 0 0 0 6px rgba(13,110,253,0.18); /* halo suave */
+}
+/* Remove pseudo-elemento extra entre os itens */
+.timeline-item::after {
+  display: none; /* oculta elementos gerados indesejados */
+}
+/* Conteúdo interno de cada item da timeline */
+.timeline-content {
+  width: 100%; /* ocupa largura total */
+  padding: 0; /* sem padding extra */
+  background: transparent; /* transparente */
+  border: none; /* sem borda */
+  box-shadow: none; /* sem sombra */
+  text-align: left; /* texto alinhado à esquerda */
+}
+.timeline-item .descricao-formacao::before {
+  content: ""; /* barra decorativa antes do texto */
+  display: block; /* ocupa toda largura disponível */
+  width: 55px; /* largura da barra */
+  height: 2px; /* altura da barra */
+  margin-bottom: 14px; /* espaço abaixo da barra */
+  background: rgba(13,110,253,0.6); /* cor azul translúcida */
+}
+.descricao-formacao {
+  min-width: auto; /* largura mínima automática */
+}
+.descricao-formacao h3 {
+  font-size: 1.9rem; /* tamanho do subtítulo */
+  margin-bottom: 8px; /* espaço abaixo do título */
+  color: #f7f7f7; /* cor clara */
+}
+.descricao-formacao p {
+  color: rgba(255,255,255,0.78); /* texto de descrição suave */
+  margin-bottom: 12px; /* espaço abaixo do parágrafo */
+}
+.descricao-formacao span {
+  display: inline-block; /* comportamento de bloco inline */
+  color: #2be0ff; /* cor azul para destaque */
+  font-weight: 700; /* negrito */
+}
+
+/* ================================================================
+   SEÇÃO 6 - EXPERIÊNCIAS
+   ================================================================ */
+
+.secao6 {
+  padding: 100px 10%; /* espaçamento interno amplo */
+  position: relative; /* prepara posicionamento relativo */
+}
+
+.secao6 h2 {
+  text-align: center; /* centraliza o título */
+  font-size: 4rem; /* tamanho grande do título */
+  margin-bottom: 70px; /* espaço abaixo do título */
+  text-transform: uppercase; /* maiúsculas no título */
+  letter-spacing: 5px; /* espaçamento entre letras */
+}
+
+.experiencia {
+  display: grid; /* layout em grid para duas colunas */
+  grid-template-columns: 1.05fr 0.95fr; /* proporção entre colunas */
+  align-items: center; /* alinha verticalmente */
+  gap: 60px; /* espaço entre colunas */
+}
+
+.logo-emp {
+  position: relative; /* para pseudo-elemento decorativo */
+  z-index: 1; /* posiciona acima de outros elementos */
+  justify-self: end; /* alinha à direita no grid */
+  width: 220px; /* largura fixa do bloco de logo */
+  height: 220px; /* altura fixa do bloco de logo */
+  display: flex; /* centraliza imagem internamente */
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  border-radius: 40px; /* cantos arredondados */
+  background: radial-gradient(circle at top left, rgba(13,110,253,0.25), transparent 40%),
+              radial-gradient(circle at bottom right, rgba(34,197,94,0.18), transparent 35%),
+              rgba(255,255,255,0.02); /* fundo com gradientes suaves */
+  border: 1px solid rgba(255,255,255,0.08); /* borda discreta */
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3); /* sombra suave */
+  overflow: hidden; /* esconde excesso */
+}
+
+.logo-emp::after {
+  content: ""; /* camada decorativa adicional */
+  position: absolute; /* posiciona sobre o bloco */
+  inset: 0; /* cobre todo o elemento */
+  background: linear-gradient(135deg, rgba(13,110,253,0.2), transparent 50%); /* brilho sutil */
+}
+
+.logo-emp img {
+  width: 140px; /* largura da imagem da empresa */
+  position: relative; /* mantém acima do pseudo-elemento */
+  opacity: 0; /* começa invisível para animação */
+  transform: translateY(20px) scale(0.95); /* posição inicial deslocada */
+  animation: logoAppear 1s ease-out forwards; /* animação de entrada */
+  animation-delay: 0.25s; /* atraso antes da animação */
+}
+
+.info-exp {
+  position: relative; /* prepara pseudo-elementos */
+}
+
+.info-exp h3 {
+  font-size: 2.6rem; /* tamanho do subtítulo */
+  margin-bottom: 20px; /* espaço abaixo */
+  color: #fff; /* cor branca */
+}
+
+.info-exp ul {
+  list-style: none; /* remove marcadores padrão */
+  margin: 0; /* remove margens */
+  padding: 0; /* remove padding */
+}
+
+.info-exp li {
+  margin-bottom: 16px; /* espaço entre itens */
+  font-size: 1.1rem; /* tamanho do texto */
+  position: relative; /* para o marcador personalizado */
+  padding-left: 28px; /* espaço para o marcador */
+  color: rgba(255,255,255,0.88); /* cor suave */
+}
+
+.info-exp li::before {
+  content: ""; /* marcador customizado */
+  position: absolute; /* posiciona à esquerda do texto */
+  left: 0;
+  top: 8px; /* alinha verticalmente */
+  width: 10px; /* diâmetro do marcador */
+  height: 10px; /* diâmetro do marcador */
+  border-radius: 50%; /* forma circular */
+  background: #0d6efd; /* cor azul */
+  box-shadow: 0 0 15px rgba(13,110,253,0.35); /* halo ao redor */
+}
+
+@keyframes logoAppear {
+  to {
+    opacity: 1; /* torna a imagem visível */
+    transform: translateY(0) scale(1); /* finaliza a animação */
+  }
+}
+
+.foto-exp img {
+  width: 240px; /* largura da imagem adicional */
+  border-radius: 20px; /* cantos arredondados */
+  transition: .5s; /* animação suave */
+}
+
+/* ================================================================
+   SEÇÃO 7 - CONTATO
+   ================================================================ */
+
+.secao7 {
+  padding: 100px 10%; /* espaçamento interno amplo */
+}
+
+.secao7 h2 {
+  text-align: center; /* centraliza o título */
+  font-size: 4rem; /* tamanho grande do título */
+  margin-bottom: 30px; /* espaço abaixo do título */
+  text-transform: uppercase; /* transforma texto em maiúsculas */
+  letter-spacing: 5px; /* espaçamento entre letras */
+}
+
+.contato-card {
+  display: grid; /* usa grid para organizar o layout */
+  grid-template-columns: 1.2fr 0.8fr; /* proporção entre colunas */
+  gap: 40px; /* espaço entre colunas */
+  align-items: center; /* alinha verticalmente */
+  max-width: 1100px; /* largura máxima do container */
+  margin: 0 auto; /* centraliza horizontalmente */
+}
+
+.contato-text p {
+  font-size: 1.2rem; /* tamanho do texto */
+  line-height: 1.9; /* altura de linha confortável */
+  color: rgba(255,255,255,0.88); /* cor clara do texto */
+  margin-bottom: 32px; /* espaço abaixo do parágrafo */
+  max-width: 700px; /* largura máxima do texto */
+}
+
+.contato-actions {
+  display: flex; /* exibe botões em linha */
+  flex-wrap: wrap; /* permite quebra para telas menores */
+  gap: 18px; /* espaço entre botões */
+}
+
+.btn-contato {
+  display: inline-flex; /* botão com layout flexível */
+  align-items: center; /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  padding: 16px 28px; /* espaçamento interno */
+  border-radius: 999px; /* bordas totalmente arredondadas */
+  background: linear-gradient(135deg, #0d6efd, #2be0ff); /* gradiente azul */
+  color: #fff; /* texto branco */
+  text-decoration: none; /* remove sublinhado */
+  font-weight: 700; /* peso do texto */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* animação suave */
+}
+
+.btn-contato.secondary {
+  background: transparent; /* estilo secundário transparente */
+  color: #fff; /* texto branco */
+  border: 1px solid rgba(255,255,255,0.18); /* borda suave */
+}
+
+.btn-contato:hover {
+  transform: translateY(-3px); /* eleva o botão no hover */
+  box-shadow: 0 18px 40px rgba(13,110,253,0.2); /* sombra suave */
+}
+
+.contato-info {
+  display: flex; /* usa flexbox para alinhamento */
+  justify-content: center; /* centraliza horizontalmente */
+}
+
+.contato-list {
+  list-style: none; /* remove marcadores da lista */
+  margin: 0; /* remove margem */
+  padding: 0; /* remove padding */
+  width: 100%; /* ocupa toda a largura disponível */
+  display: grid; /* organiza itens em grade */
+  gap: 16px; /* espaço entre itens */
+}
+
+.contato-list li {
+  display: flex; /* usa flexbox para ícone e texto */
+  align-items: center; /* centraliza verticalmente */
+  gap: 16px; /* espaço entre ícone e texto */
+  padding: 18px 20px; /* espaçamento interno */
+  border-radius: 20px; /* cantos arredondados */
+  background: rgba(255,255,255,0.03); /* fundo suave */
+  border: 1px solid rgba(255,255,255,0.08); /* borda discreta */
+}
+
+.contato-list img {
+  width: 28px; /* largura do ícone */
+  height: 28px; /* altura do ícone */
+}
+
+.contato-list span {
+  color: rgba(255,255,255,0.92); /* cor do texto */
+  font-size: 1rem; /* tamanho do texto */
+}
+
+.contato-list a {
+  color: #2be0ff; /* cor azul para links */
+  text-decoration: none; /* remove sublinhado */
+}
+
+.contato-list a:hover {
+  text-decoration: underline; /* sublinha no hover */
+}
+
+/* ================================================================
+   BOTÃO DOWNLOAD
+   ================================================================ */
+
+.btn-curriculo {
+  display: inline-block; /* torna o botão um inline-block para melhor controle de tamanho */
+  margin-top: 60px; /* espaço acima do botão */
+  padding: 16px 40px; /* espaçamento interno generoso */
+  background: linear-gradient(135deg, #0d6efd, #0056c7); /* gradiente azul */
+  color: #fff; /* texto branco */
+  border: none; /* sem borda visível */
+  border-radius: 12px; /* cantos arredondados */
+  font-weight: 600; /* texto semi-negrito */
+  font-size: 1.1rem; /* tamanho da fonte */
+  cursor: pointer; /* cursor de botão */
+  text-decoration: none; /* remove sublinhado */
+  transition: all 0.3s ease; /* transição suave para todas as propriedades animáveis */
+  position: relative; /* necessário para elementos pseudo posicionados */
+  overflow: hidden; /* esconde o brilho animado além do limite do botão */
+}
+.btn-curriculo::before {
+  content: ""; /* camada decorativa que desliza */
+  position: absolute; /* posiciona em relação ao botão */
+  top: 0;
+  left: -100%; /* inicia fora do botão à esquerda */
+  width: 100%; /* cobre toda a largura do botão */
+  height: 100%; /* cobre toda a altura do botão */
+  background: rgba(255,255,255,0.2); /* brilho translúcido */
+  transition: left 0.5s ease; /* anima a posição horizontal */
+  z-index: 1; /* permanece atrás do texto do botão */
+}
+.btn-curriculo::after {
+  content: "⬇"; /* seta decorativa apontando para baixo */
+  display: inline-block; /* mantém o conteúdo em linha */
+  animation: bounce 1.5s infinite; /* animação de balanço contínuo */
+}
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0); /* posição inicial e final */
+  }
+  50% {
+    transform: translateY(5px); /* mova para baixo no meio */
+  }
+}
+.btn-curriculo:hover {
+  transform: translateY(-3px) scale(1.05); /* eleva e amplia levemente o botão */
+}
+.btn-curriculo:hover::before {
+  left: 100%; /* move o brilho através do botão */
+}
+.btn-curriculo:hover::after {
+  animation: none; /* pausa a animação da seta */
+  transform: scale(1.2); /* aumenta a seta no hover */
+}
+
+/* ================================================================
+   RODAPÉ
+   ================================================================ */
+
+footer {
+  padding: 60px 10%; /* espaçamento interno do rodapé */
+  background: transparent; /* mantém o fundo transparente */
+}
+.footer-card {
+  max-width: 1100px; /* largura máxima do conteúdo do rodapé */
+  margin: 0 auto; /* centraliza horizontalmente */
+  padding: 36px 34px; /* espaçamento interno do card */
+  border-radius: 30px; /* cantos arredondados */
+  border: 1px solid rgba(255,255,255,0.12); /* borda leve e translúcida */
+  background: rgba(255,255,255,0.03); /* fundo suave transparente */
+  position: relative; /* para suportar pseudo-elementos */
+  overflow: hidden; /* esconde conteúdo excedente */
+}
+.footer-card::before,
+.footer-card::after {
+  content: ""; /* linhas decorativas no rodapé */
+  position: absolute; /* posiciona as linhas dentro do card */
+  left: 34px; /* distância da borda esquerda */
+  right: 34px; /* distância da borda direita */
+  height: 1px; /* espessura fina */
+  background: rgba(255,255,255,0.08); /* cor clara da linha */
+}
+.footer-card::before {
+  top: 22px; /* linha superior */
+}
+.footer-card::after {
+  bottom: 22px; /* linha inferior */
+}
+.footer-content {
+  display: flex; /* usa flexbox para distribuir os itens */
+  align-items: center; /* alinha verticalmente ao centro */
+  justify-content: space-between; /* coloca espaço entre os itens */
+  gap: 24px; /* distância entre os elementos */
+  flex-wrap: wrap; /* permite quebra em telas menores */
+}
+.footer-brand p {
+  margin: 0; /* remove margens padrão */
+}
+.footer-brand p:first-child {
+  font-size: 1.2rem; /* tamanho maior para o texto principal */
+  font-weight: 700; /* negrito */
+  color: #fff; /* texto branco */
+}
+.footer-brand p:last-child {
+  color: rgba(255,255,255,0.76); /* texto secundário suave */
+}
+.footer-techs {
+  display: flex; /* usa flexbox para as tags de tecnologias */
+  gap: 14px; /* espaço entre as tags */
+  flex-wrap: wrap; /* quebra se necessário */
+  justify-content: center; /* centraliza as tags */
+}
+.footer-techs span {
+  display: inline-flex; /* mantém cada badge em linha */
+  align-items: center; /* centraliza verticalmente */
+  padding: 10px 16px; /* espaçamento interno */
+  border-radius: 999px; /* bordas arredondadas */
+  background: rgba(13,110,253,0.18); /* fundo azul suave */
+  color: #2be0ff; /* texto azul */
+  font-weight: 700; /* negrito */
+}
+.footer-links {
+  display: flex; /* usa flexbox para links */
+  gap: 20px; /* espaço entre os links */
+  flex-wrap: wrap; /* quebra em telas menores */
+  justify-content: center; /* centraliza os links */
+}
+.footer-links a {
+  color: rgba(255,255,255,0.9); /* cor clara para links */
+  text-decoration: none; /* remove sublinhado */
+  font-weight: 600; /* peso do texto */
+  transition: color 0.3s ease, transform 0.3s ease; /* animação suave */
+}
+.footer-links a:hover {
+  color: #2be0ff; /* muda para azul ao passar o mouse */
+  transform: translateY(-2px); /* eleva levemente o link */
+}
+
+/* ================================================================
+   MODAL SOBRE MIM
+   ================================================================ */
+
+.btn-sobre {
+  margin-top: 20px; /* espaço acima do botão */
+  padding: 12px 25px; /* espaçamento interno */
+  border: none; /* sem borda */
+  border-radius: 10px; /* cantos arredondados */
+  background-color: #0d6efd; /* fundo azul */
+  color: #fff; /* texto branco */
+  font-size: 1rem; /* tamanho da fonte */
+  cursor: pointer; /* cursor de botão */
+  transition: 0.3s; /* animação suave */
+}
+.btn-sobre:hover {
+  transform: translateY(-3px); /* eleva o botão no hover */
+}
+.modal {
+  display: none; /* modal oculto por padrão */
+  position: fixed; /* fixa o modal na viewport */
+  inset: 0; /* cobre toda a área da tela */
+  background: rgba(0,0,0,0.8); /* overlay escuro */
+  justify-content: center; /* centraliza o conteúdo horizontalmente */
+  align-items: center; /* centraliza o conteúdo verticalmente */
+  z-index: 999; /* garante que fique acima do resto */
+}
+.modal-conteudo {
+  background: #fff; /* fundo branco para o conteúdo */
+  color: #333; /* texto escuro */
+  width: 90%; /* largura responsiva */
+  max-width: 800px; /* largura máxima */
+  max-height: 80vh; /* altura máxima relativa à viewport */
+  overflow-y: auto; /* rolagem vertical se necessário */
+  padding: 40px; /* espaçamento interno */
+  border-radius: 15px; /* cantos arredondados */
+}
+.modal-conteudo h2 {
+  color: #0d6efd; /* título azul */
+  margin-bottom: 20px; /* espaço abaixo do título */
+  justify-content: center; /* centraliza o título */
+  display: flex; /* usa flexbox para alinhamento */
+}
+.modal-conteudo p {
+  margin-bottom: 20px; /* espaço entre parágrafos */
+  line-height: 1.8; /* altura de linha confortável */
+  text-align: justify; /* justifica o texto */
+}
+.fechar {
+  float: right; /* posiciona o botão fechar à direita */
+  font-size: 1.5rem; /* tamanho do ícone */
+  cursor: pointer; /* cursor de botão */
+  color: #333; /* cor escura */
+}
+
+/* ================================================================
+   ================================================================
+   MEDIA QUERIES - RESPONSIVIDADE
+   ================================================================
+   ================================================================ */
+
+/* ================================================================
+   TABLETS E TELAS MÉDIAS (ATÉ 1024px)
+   ================================================================ */
+
+@media (max-width: 1024px) {
+  /* Ajusta o grid de habilidades para cards um pouco menores */
+  .container-habilidade {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* ================================================================
+   TABLETS MENORES (ATÉ 920px) - AJUSTES DE LAYOUT
+   ================================================================ */
+
+@media (max-width: 920px) {
+  /* Projetos - ajusta para coluna */
+  .projeto-card {
+    grid-template-columns: 1fr; /* Uma coluna */
+    text-align: center; /* Centraliza texto */
+  }
+  
+  .projeto-video {
+    width: 100%; /* Vídeo ocupa toda largura */
+  }
+  
+  /* Contato - uma coluna */
+  .contato-card {
+    grid-template-columns: 1fr; /* Uma coluna */
+    text-align: center; /* Centraliza conteúdo */
+  }
+  
+  .contato-text {
+    order: 2; /* Texto vai para baixo */
+  }
+  
+  .contato-info {
+    order: 1; /* Lista vai para cima */
+  }
+  
+  .contato-list li {
+    justify-content: center; /* Centraliza itens */
+  }
+  
+  .contato-list span,
+  .contato-list a {
+    text-align: center; /* Centraliza textos */
+  }
+}
+
+/* ================================================================
+   TABLETS (ATÉ 860px) - ATIVA MENU HAMBURGUER
+   ================================================================ */
+
+@media (max-width: 860px) {
+  /* === ATIVA O MENU HAMBURGUER === */
+  .menu-toggle {
+    display: flex; /* Mostra o botão hamburguer */
+  }
+  
+  /* Menu lateral que entra pela direita */
+  header nav {
+    position: fixed; /* Fixo na tela */
+    top: 0; /* Começa do topo */
+    right: -100%; /* Escondido fora da tela à direita */
+    width: 70%; /* Largura do menu */
+    max-width: 320px; /* Largura máxima */
+    height: 100vh; /* Altura total da tela */
+    background: rgba(3, 0, 19, 0.95); /* Fundo escuro */
+    backdrop-filter: blur(20px); /* Desfoque no fundo */
+    flex-direction: column; /* Links empilhados verticalmente */
+    justify-content: center; /* Centraliza verticalmente */
+    gap: 20px; /* Espaço entre links */
+    padding: 40px 30px; /* Espaçamento interno */
+    transition: right 0.4s ease; /* Animação suave ao abrir/fechar */
+    border-radius: 0; /* Sem arredondamento */
+    border-left: 1px solid rgba(255,255,255,0.1); /* Borda à esquerda */
+  }
+  
+  /* Menu aberto - entra na tela */
+  header nav.active {
+    right: 0; /* Move para dentro da tela */
+  }
+  
+  /* Links do menu mobile - maiores para toque */
+  header nav a {
+    font-size: 1.2rem; /* Fonte maior */
+    padding: 12px 20px; /* Área de clique maior */
+    width: 100%; /* Ocupa toda largura */
+    text-align: center; /* Centraliza texto */
+  }
+  
+  /* === AJUSTES DE LAYOUT PARA TABLETS === */
+  
+  /* Sobre Mim - empilha verticalmente */
+  .container-sobre {
+    flex-direction: column; /* Texto e foto em coluna */
+    gap: 40px; /* Espaço reduzido */
+  }
+  
+  .foto img {
+    max-width: 300px; /* Foto menor */
+  }
+  
+  /* Timeline - ajusta para mobile */
+  .timeline::before {
+    left: 12px; /* Linha mais à esquerda */
+  }
+  
+  .timeline-item {
+    padding-left: 40px; /* Recuo menor */
+  }
+  
+  .timeline-content {
+    width: calc(100% - 40px); /* Ajusta largura */
+    padding: 20px 18px; /* Espaçamento interno */
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content {
+    text-align: left; /* Texto alinhado à esquerda */
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  
+  /* Experiência - uma coluna */
+  .experiencia {
+    grid-template-columns: 1fr; /* Uma coluna */
+    text-align: center; /* Centraliza */
+    gap: 30px; /* Espaço reduzido */
+  }
+  
+  .logo-emp {
+    justify-self: center; /* Centraliza */
+    margin: 0 auto; /* Margem automática */
+  }
+  
+  .info-exp {
+    text-align: left; /* Texto à esquerda */
+  }
+  
+  /* Rodapé - empilha */
+  .footer-content {
+    flex-direction: column; /* Empilha verticalmente */
+    align-items: flex-start; /* Alinha à esquerda */
+  }
+  
+  .footer-card::before,
+  .footer-card::after {
+    left: 20px; /* Margem menor */
+    right: 20px; /* Margem menor */
+  }
+}
+
+/* ================================================================
+   CELULARES E TELAS PEQUENAS (ATÉ 600px)
+   ================================================================ */
+
+@media (max-width: 600px) {
+  /* === HEADER MENOR === */
+  body {
+    padding-top: 90px; /* Menos espaço para header menor */
+  }
+  
+  header {
+    height: 50px; /* Header mais baixo */
+    padding: 0 15px; /* Menos padding lateral */
+    top: 10px; /* Mais próximo do topo */
+  }
+  
+  .logo {
+    width: 40px; /* Logo menor */
+  }
+  
+  /* Hambúrguer menor */
+  .menu-toggle span {
+    width: 24px; /* Linhas mais curtas */
+    height: 2px; /* Linhas mais finas */
+  }
+  
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px); /* Ajuste para o X menor */
+  }
+  
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px); /* Ajuste para o X menor */
+  }
+  
+  header nav {
+    width: 85%; /* Menu mais largo em telas pequenas */
+    max-width: 280px; /* Largura máxima */
+  }
+  
+  header nav a {
+    font-size: 1rem; /* Fonte menor */
+    padding: 10px 16px; /* Menos padding */
+  }
+  
+  /* === APRESENTAÇÃO === */
+  #apresentacao {
+    padding: 3rem 4% 2rem; /* Menos espaçamento */
+  }
+  
+  .informacoes h1 {
+    font-size: 2.2rem; /* Nome menor */
+  }
+  
+  .informacoes h2 {
+    font-size: 1.1rem; /* Subtítulo menor */
+  }
+  
+  .informacoes p {
+    font-size: 0.95rem; /* Texto menor */
+  }
+  
+  .links a {
+    width: 40px; /* Ícones menores */
+    height: 40px;
+  }
+  
+  /* === SOBRE MIM === */
+  .secao2 {
+    padding: 50px 5%; /* Menos padding */
+  }
+  
+  .secao2 h2 {
+    font-size: 2.8rem; /* Título menor */
+  }
+  
+  .container-sobre {
+    gap: 30px; /* Espaço reduzido */
+  }
+  
+  .container-sobre p {
+    font-size: 1rem; /* Texto menor */
+  }
+  
+  .foto img {
+    max-width: 250px; /* Foto menor */
+  }
+  
+  /* === HABILIDADES === */
+  .secao3 {
+    padding: 50px 5%; /* Menos padding */
+  }
+  
+  .secao3 h2 {
+    font-size: 2.8rem; /* Título menor */
+  }
+  
+  .container-habilidade {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Cards menores */
+    gap: 15px;
+  }
+  
+  .habilidade {
+    max-width: 130px; /* Card menor */
+  }
+  
+  .habilidade img {
+    width: 40px; /* Ícone menor */
+  }
+  
+  .habilidade span {
+    font-size: 0.85rem; /* Texto menor */
+  }
+  
+  /* === PROJETOS === */
+  .secao4 {
+    padding: 50px 5%; /* Menos padding */
+  }
+  
+  .secao4 h2 {
+    font-size: 2.8rem; /* Título menor */
+  }
+  
+  .projeto-info h3 {
+    font-size: 1.6rem; /* Subtítulo menor */
+  }
+  
+  .projeto-info p {
+    font-size: 0.95rem; /* Texto menor */
+  }
+  
+  .botoes-projetos a {
+    padding: 10px 20px; /* Botões menores */
+    font-size: 0.9rem;
+  }
+  
+  .projeto-video video {
+    border-radius: 12px; /* Menos arredondamento */
+  }
+  
+  /* === FORMAÇÃO === */
+  .secao5 {
+    padding: 40px 5%; /* Menos padding */
+  }
+  
+  .secao5 h2 {
+    font-size: 2.8rem; /* Título menor */
+  }
+  
+  .descricao-formacao h3 {
+    font-size: 1.5rem; /* Subtítulo menor */
+  }
+  
+  .timeline-item {
+    margin-bottom: 30px; /* Mais espaço entre itens */
+  }
+  
+  /* === EXPERIÊNCIA === */
+  .secao6 {
+    padding: 50px 5%; /* Menos padding */
+  }
+  
+  .secao6 h2 {
+    font-size: 2.8rem; /* Título menor */
+    margin-bottom: 40px;
+  }
+  
+  .info-exp h3 {
+    font-size: 2rem; /* Subtítulo menor */
+  }
+  
+  .info-exp li {
+    font-size: 1rem; /* Texto menor */
+  }
+  
+  .logo-emp {
+    width: 180px; /* Logo container menor */
+    height: 180px;
+  }
+  
+  .logo-emp img {
+    width: 112px; /* Logo menor */
+  }
+  
+  /* === CONTATO === */
+  .secao7 {
+    padding: 50px 5%; /* Menos padding */
+  }
+  
+  .secao7 h2 {
+    font-size: 2.8rem; /* Título menor */
+  }
+  
+  .contato-text p {
+    font-size: 1rem; /* Texto menor */
+  }
+  
+  .btn-contato {
+    padding: 12px 20px; /* Botões menores */
+    font-size: 0.95rem;
+    width: 100%; /* Botão ocupa largura total */
+  }
+  
+  .contato-list li {
+    padding: 14px 16px; /* Menos padding */
+  }
+  
+  .contato-list img {
+    width: 24px; /* Ícone menor */
+    height: 24px;
+  }
+  
+  .contato-list span {
+    font-size: 0.9rem; /* Texto menor */
+  }
+  
+  /* === BOTÃO CURRÍCULO === */
+  .btn-curriculo {
+    padding: 12px 30px; /* Menos padding */
+    font-size: 1rem;
+  }
+  
+  /* === RODAPÉ === */
+  .footer-card {
+    padding: 24px 18px; /* Menos padding */
+  }
+  
+  .footer-brand p:first-child {
+    font-size: 1rem; /* Texto menor */
+  }
+  
+  .footer-techs span {
+    padding: 8px 12px; /* Tags menores */
+    font-size: 0.8rem;
+  }
+  
+  .footer-links a {
+    font-size: 0.9rem; /* Texto menor */
+  }
+  
+  .footer-links,
+  .footer-techs {
+    justify-content: flex-start; /* Alinha à esquerda */
+  }
+  
+  /* === MODAL === */
+  .modal-conteudo {
+    padding: 25px 20px; /* Menos padding */
+  }
+  
+  .modal-conteudo h2 {
+    font-size: 1.3rem; /* Título menor */
+  }
+  
+  .modal-conteudo p {
+    font-size: 0.9rem; /* Texto menor */
+  }
+}
+
+/* ================================================================
+   TELAS MUITO PEQUENAS (ATÉ 400px)
+   ================================================================ */
+
+@media (max-width: 400px) {
+  /* Habilidades ainda menores */
+  .container-habilidade {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  }
+  
+  .habilidade {
+    max-width: 100px;
+  }
+  
+  .habilidade img {
+    width: 32px;
+  }
+  
+  .habilidade span {
+    font-size: 0.7rem;
+  }
+  
+  /* Foto ainda menor */
+  .foto img {
+    max-width: 200px;
+  }
+  
+  /* Header ainda menor */
+  header {
+    height: 45px;
+    padding: 0 12px;
+    top: 8px;
+  }
+  
+  .logo {
+    width: 35px;
+  }
+  
+  .menu-toggle span {
+    width: 20px;
+    height: 2px;
+  }
+  
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+  }
+  
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(4px, -4px);
+  }
+  
+  header nav {
+    width: 90%;
+    max-width: 260px;
+  }
+  
+  header nav a {
+    font-size: 0.9rem;
+    padding: 8px 14px;
+  }
+  
+  /* Títulos menores */
+  .secao2 h2,
+  .secao3 h2,
+  .secao4 h2,
+  .secao5 h2,
+  .secao6 h2,
+  .secao7 h2 {
+    font-size: 2.2rem;
+  }
+  
+  .informacoes h1 {
+    font-size: 1.8rem;
+  }
+}
